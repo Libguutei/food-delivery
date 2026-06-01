@@ -4,7 +4,7 @@ const Nav = () => {
   return (
     <div className=" bg-black  justify-between w-full pl-22 pr-22">
       <div className="flex justify-between gap-22">
-        <div className="flex items-centerv gap-3 ">
+        <div className="flex items-center gap-3 ">
           <svg
             width="46"
             height="38"

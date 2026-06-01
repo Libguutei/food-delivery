@@ -1,0 +1,52 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  password      String
+  image         String?
+  role          Role      @default(USER)
+  orders        Order[]
+  createdAt     DateTime  @default(now())
+}
+
+enum Role {
+  USER
+  ADMIN
+  DRIVER
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  foods     Food[]
+}
+
+model Food {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  price       Float
+  image       String
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id])
+  createdAt   DateTime @default(now())
+}
+
+model Order {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  items       Json     // Захиалсан хоолнуудын жагсаалт
+  totalPrice  Float
+  status      String   @default("PENDING") // PENDING, PREPARING, SHIPPING, DELIVERED
+  createdAt   DateTime @default(now())
+}
